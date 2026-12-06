@@ -39,3 +39,11 @@ body {
   text-decoration: line-through;
   color: #6c757d;
 }
+.error,
+.error:focus {
+  border: 2px solid #a80132;
+}
+.correcto,
+.correcto:focus {
+  border: 2px solid #1f7a4d;
+}

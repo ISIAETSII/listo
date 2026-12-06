@@ -41,3 +41,13 @@ formulario.addEventListener("submit", (evento)=>{
         evento.preventDefault();
     }
 });
+
+function comprobarClaves() {
+    limpiarErrores();
+    const escrita = campoRepetida.value !== "";
+    const distintas = campoRepetida.value !== campoClave.value;
+    campoRepetida.classList.toggle("error", escrita && distintas);
+    campoRepetida.classList.toggle("correcto", escrita && !distintas);
+}
+campoRepetida.addEventListener("input", comprobarClaves);
+campoClave.addEventListener("input", comprobarClaves);
