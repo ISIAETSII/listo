@@ -47,3 +47,7 @@ body {
 .correcto:focus {
   border: 2px solid #1f7a4d;
 }
+.contador-pasado {
+  color: #a80132;
+  font-weight: bold;
+}
