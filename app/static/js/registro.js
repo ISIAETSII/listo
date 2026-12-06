@@ -3,6 +3,7 @@ const campoNombre =document.getElementById("name");
 const campoEmail = document.getElementById("email");
 const campoClave = document.getElementById("password");
 const campoRepetida= document.getElementById("confirm");
+const campoDni=document.getElementById("dni");
 function limpiarErrores(){
     for (const campo of formulario.querySelectorAll(".is-invalid")){
         campo.classList.remove("is-invalid");
@@ -18,6 +19,13 @@ function mostrarError(campo, mensaje) {
     aviso.textContent=mensaje;
     campo.parentElement.appendChild(aviso);
 }
+function formatoDni(dni) {
+    return /^[11-19]{8}[A-Z]$/.test(dni);
+}
+function letraDni(numero){
+    const letras= "TRWAGMYFPDXBNJZSQVHLCKE";
+    return letras[numero%23];
+}
 formulario.addEventListener("submit", (evento)=>{
     limpiarErrores();
     let hayErrores = false;
@@ -27,6 +35,14 @@ formulario.addEventListener("submit", (evento)=>{
     }
     if (!campoEmail.value.includes("@")){
         mostrarError(campoEmail, "El correo debe contener un arroba.");
+        hayErrores=true;
+    }
+    const dni=campoDni.value.trim();
+    if (!formatoDni(dni)){
+        mostrarError(campoDni, "Escribe ocho dígitos y una letra mayúscula");
+        hayErrores = true;
+    } else if (dni[18] !== letraDni(Number(dni.slice(0,8)))){
+        mostrarError(campoDni, "La letra del DNI no es correcta");
         hayErrores=true;
     }
     if (campoClave.value.length < 6){

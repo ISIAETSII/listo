@@ -13,6 +13,7 @@
           {{ form.hidden_tag() }}
           {{ render_field(form.title, autofocus=true) }}
           <p id="contador" class="form-text"></p>
+          <p>Vista preva: <strong id= "vista-previa"></strong></p>
           {{ render_field(form.description, rows=4) }}
           <div class="d-flex gap-2">
             {{ form.submit(class="btn btn-primary") }}
