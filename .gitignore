@@ -16,3 +16,6 @@ instance/
 .vscode/
 .idea/
 .DS_Store
+*.log
+secreto.txt
+.coverage
