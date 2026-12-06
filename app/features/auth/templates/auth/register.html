@@ -13,9 +13,13 @@
           {{ form.hidden_tag() }}
           {{ render_field(form.name, autofocus=true) }}
           {{ render_field(form.email) }}
+          <div class="mb-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input class ="form-control" id="dni" name="dni" type="text" maxlength="9">
+          </div>
           {{ render_field(form.password) }}
           {{ render_field(form.confirm) }}
-          <ul id="errores" class="text-danger"><</ul>
+          <ul id="errores" class="text-danger"></ul>
           {{ form.submit(class="btn btn-primary w-100") }}
         </form>
 
@@ -28,5 +32,6 @@
 </div>
 {% endblock %}
 {%block scripts%}
+<script src="{{ url_for('static', filename= 'js/validacion.js') }}"></script>
 <script src="{{ url_for('static', filename= 'js/registro.js') }}"></script>
 {% endblock %}
